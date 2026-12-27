@@ -1,0 +1,1212 @@
+{
+  "tool": "spacefood",
+  "version": "1.0.0",
+  "generated": "2026-12-27",
+  "what_this_is": "A geometric and nutritional simulation of 3D-printed meals. Nothing here was printed; every number comes from the models and assumptions named in docs/model.md.",
+  "assumptions": {
+    "process": {
+      "nozzle_mm": 1.2,
+      "layer_mm": 0.8,
+      "feed_mm_s": 30.0,
+      "travel_mm_s": 60.0,
+      "layer_change_s": 2.0,
+      "infill": "concentric"
+    },
+    "paste": {
+      "solids_fraction": 0.25,
+      "consistency_pa_sn": 250.0,
+      "effective_consistency_pa_sn": 250.0,
+      "flow_index": 0.35,
+      "reference_solids": 0.25,
+      "stiffening_exponent": 3.0,
+      "density_g_ml": 1.084
+    },
+    "crew": {
+      "size": 6,
+      "kcal_per_day": 2500.0
+    }
+  },
+  "geometry": [
+    {
+      "shape": "flat portion",
+      "infill": "concentric",
+      "description": "100 mm across, 20 mm high - one level slab",
+      "layers": 25,
+      "solid_ml": 157.1,
+      "paste_ml": 157.2,
+      "fill_error_pct": 0.053,
+      "path_error_pct": 0.053,
+      "extruded_m": 163.7,
+      "travel_m": 0.0,
+      "print_min": 91.8
+    },
+    {
+      "shape": "flat portion",
+      "infill": "raster",
+      "description": "100 mm across, 20 mm high - one level slab",
+      "layers": 25,
+      "solid_ml": 157.1,
+      "paste_ml": 157.1,
+      "fill_error_pct": -0.012,
+      "path_error_pct": -0.012,
+      "extruded_m": 163.6,
+      "travel_m": 205.0,
+      "print_min": 148.7
+    },
+    {
+      "shape": "dome",
+      "infill": "concentric",
+      "description": "100 mm across, 40 mm high - a half ellipsoid",
+      "layers": 50,
+      "solid_ml": 209.3,
+      "paste_ml": 206.3,
+      "fill_error_pct": -1.441,
+      "path_error_pct": 0.063,
+      "extruded_m": 214.9,
+      "travel_m": 0.0,
+      "print_min": 121.0
+    },
+    {
+      "shape": "dome",
+      "infill": "raster",
+      "description": "100 mm across, 40 mm high - a half ellipsoid",
+      "layers": 50,
+      "solid_ml": 209.3,
+      "paste_ml": 206.0,
+      "fill_error_pct": -1.565,
+      "path_error_pct": -0.063,
+      "extruded_m": 214.6,
+      "travel_m": 267.79,
+      "print_min": 195.3
+    },
+    {
+      "shape": "two tier",
+      "infill": "concentric",
+      "description": "100 mm base, 60 mm top, 20 mm high - a stepped dish",
+      "layers": 25,
+      "solid_ml": 106.8,
+      "paste_ml": 104.9,
+      "fill_error_pct": -1.834,
+      "path_error_pct": 0.049,
+      "extruded_m": 109.2,
+      "travel_m": 0.0,
+      "print_min": 61.5
+    },
+    {
+      "shape": "two tier",
+      "infill": "raster",
+      "description": "100 mm base, 60 mm top, 20 mm high - a stepped dish",
+      "layers": 25,
+      "solid_ml": 106.8,
+      "paste_ml": 104.8,
+      "fill_error_pct": -1.867,
+      "path_error_pct": 0.016,
+      "extruded_m": 109.2,
+      "travel_m": 136.62,
+      "print_min": 99.4
+    },
+    {
+      "shape": "ring",
+      "infill": "concentric",
+      "description": "100 mm across, 16 mm high, with a 36 mm well",
+      "layers": 20,
+      "solid_ml": 125.7,
+      "paste_ml": 125.7,
+      "fill_error_pct": 0.053,
+      "path_error_pct": 0.053,
+      "extruded_m": 131.0,
+      "travel_m": 0.0,
+      "print_min": 73.4
+    },
+    {
+      "shape": "ring",
+      "infill": "raster",
+      "description": "100 mm across, 16 mm high, with a 36 mm well",
+      "layers": 20,
+      "solid_ml": 125.7,
+      "paste_ml": 125.6,
+      "fill_error_pct": -0.012,
+      "path_error_pct": -0.012,
+      "extruded_m": 130.9,
+      "travel_m": 164.0,
+      "print_min": 118.9
+    }
+  ],
+  "rheology": [
+    {
+      "nozzle_mm": 0.8,
+      "flow_mm3_s": 19.2,
+      "shear_rate_1_s": 382.0,
+      "apparent_viscosity_pa_s": 5.24,
+      "pressure_kpa": 114.4,
+      "pressure_margin": 1.3
+    },
+    {
+      "nozzle_mm": 1.2,
+      "flow_mm3_s": 28.8,
+      "shear_rate_1_s": 169.8,
+      "apparent_viscosity_pa_s": 8.88,
+      "pressure_kpa": 57.4,
+      "pressure_margin": 2.6
+    },
+    {
+      "nozzle_mm": 1.6,
+      "flow_mm3_s": 38.4,
+      "shear_rate_1_s": 95.5,
+      "apparent_viscosity_pa_s": 12.91,
+      "pressure_kpa": 35.2,
+      "pressure_margin": 4.3
+    },
+    {
+      "nozzle_mm": 2.0,
+      "flow_mm3_s": 48.0,
+      "shear_rate_1_s": 61.1,
+      "apparent_viscosity_pa_s": 17.26,
+      "pressure_kpa": 24.1,
+      "pressure_margin": 6.2
+    }
+  ],
+  "nutrition": {
+    "meal_volume_ml": 834.2,
+    "recipe": {
+      "sweet potato flour": 0.34,
+      "red lentil flour": 0.26,
+      "oat flour": 0.14,
+      "spinach powder": 0.12,
+      "soy protein isolate": 0.1,
+      "olive oil": 0.04
+    },
+    "per_100g_dry": {
+      "kcal": 368.6,
+      "protein": 22.0,
+      "fat": 6.6,
+      "carb": 58.4,
+      "fibre": 10.4
+    },
+    "macro_kcal_check_pct": 3.3,
+    "portion": {
+      "powder_g": 42.6,
+      "kcal": 157.0,
+      "protein_g": 9.4,
+      "fat_g": 2.8,
+      "carb_g": 24.9,
+      "fibre_g": 4.4
+    },
+    "portion_macro_share": {
+      "protein_pct": 23.1,
+      "fat_pct": 15.6,
+      "carb_pct": 61.3
+    },
+    "portion_share_of_daily_kcal_pct": 6.3,
+    "meal": {
+      "kcal_target": 833.3,
+      "dry_kcal_per_g": 3.7,
+      "powder_g": 226.1,
+      "paste_g": 904.3,
+      "water_g": 678.2,
+      "solids_fraction": 0.2
+    },
+    "meal_print_min": 483.6,
+    "meal_plate_diameter_mm": 230.4,
+    "ingredients": {
+      "sweet potato flour": {
+        "kcal": 357,
+        "protein": 4.0,
+        "fat": 1.0,
+        "carb": 85.0,
+        "fibre": 9.0
+      },
+      "spinach powder": {
+        "kcal": 245,
+        "protein": 29.0,
+        "fat": 5.0,
+        "carb": 36.0,
+        "fibre": 24.0
+      },
+      "red lentil flour": {
+        "kcal": 350,
+        "protein": 25.0,
+        "fat": 1.5,
+        "carb": 60.0,
+        "fibre": 11.0
+      },
+      "oat flour": {
+        "kcal": 389,
+        "protein": 13.0,
+        "fat": 7.0,
+        "carb": 66.0,
+        "fibre": 10.0
+      },
+      "soy protein isolate": {
+        "kcal": 370,
+        "protein": 88.0,
+        "fat": 3.0,
+        "carb": 3.0,
+        "fibre": 2.0
+      },
+      "banana powder": {
+        "kcal": 346,
+        "protein": 4.0,
+        "fat": 1.0,
+        "carb": 88.0,
+        "fibre": 8.0
+      },
+      "olive oil": {
+        "kcal": 884,
+        "protein": 0.0,
+        "fat": 100.0,
+        "carb": 0.0,
+        "fibre": 0.0
+      }
+    }
+  },
+  "logistics": {
+    "daily": {
+      "crew": 6.0,
+      "meals_per_day": 3.0,
+      "kcal_per_meal": 833.33,
+      "meal_volume_ml": 834.16,
+      "meal_plate_diameter_mm": 230.44,
+      "meal_print_min": 483.58,
+      "print_hours_per_day": 145.07,
+      "printers_needed": 8.0,
+      "printer_duty_cycle_pct": 90.67,
+      "powder_kg_day": 4.07,
+      "paste_kg_day": 16.28,
+      "water_kg_day": 12.21,
+      "launch_mass_kg_day": 4.92,
+      "wet_mass_kg_day": 16.28,
+      "launch_saving_pct": 69.75,
+      "pressure_margin": 2.61
+    },
+    "portion_launch": {
+      "powder_g": 42.6,
+      "water_in_paste_g": 127.8,
+      "water_makeup_g": 8.9,
+      "launch_g": 51.6,
+      "launch_share_of_paste_pct": 30.2
+    },
+    "printer": {
+      "nozzle_mm": 1.2,
+      "layer_mm": 0.8,
+      "feed_mm_s": 30.0,
+      "usable_hours_per_day": 20.0,
+      "volumetric_ml_min": 1.73,
+      "available_pressure_kpa": 150.0
+    }
+  },
+  "design": {
+    "baseline": {
+      "solids_fraction": 0.25,
+      "nozzle_mm": 1.2,
+      "feed_mm_s": 30.0,
+      "meal_volume_ml": 834.1596971454587,
+      "meal_print_min": 483.57868086148136,
+      "printers_needed": 8,
+      "print_hours_per_day": 145.07360425844442,
+      "pressure_kpa": 57.44270623699269,
+      "extrudable": true
+    },
+    "best_extrudable": {
+      "solids_fraction": 0.4,
+      "nozzle_mm": 2.0,
+      "feed_mm_s": 80.0,
+      "meal_volume_ml": 495.03869877323945,
+      "meal_print_min": 65.31215522994894,
+      "printers_needed": 1,
+      "print_hours_per_day": 19.593646568984685,
+      "pressure_kpa": 139.1685242827215,
+      "extrudable": true
+    },
+    "best_vs_baseline_meal_min": 7.4
+  },
+  "sensitivity": [
+    {
+      "solids_fraction": 0.25,
+      "nozzle_mm": 0.8,
+      "feed_mm_s": 20.0,
+      "meal_volume_ml": 834.16,
+      "meal_print_min": 1086.99,
+      "printers_needed": 17,
+      "print_hours_per_day": 326.1,
+      "pressure_kpa": 99.3,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.25,
+      "nozzle_mm": 0.8,
+      "feed_mm_s": 30.0,
+      "meal_volume_ml": 834.16,
+      "meal_print_min": 724.94,
+      "printers_needed": 11,
+      "print_hours_per_day": 217.48,
+      "pressure_kpa": 114.44,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.25,
+      "nozzle_mm": 0.8,
+      "feed_mm_s": 40.0,
+      "meal_volume_ml": 834.16,
+      "meal_print_min": 543.91,
+      "printers_needed": 9,
+      "print_hours_per_day": 163.17,
+      "pressure_kpa": 126.57,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.25,
+      "nozzle_mm": 0.8,
+      "feed_mm_s": 60.0,
+      "meal_volume_ml": 834.16,
+      "meal_print_min": 362.89,
+      "printers_needed": 6,
+      "print_hours_per_day": 108.87,
+      "pressure_kpa": 145.86,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.25,
+      "nozzle_mm": 0.8,
+      "feed_mm_s": 80.0,
+      "meal_volume_ml": 834.16,
+      "meal_print_min": 272.37,
+      "printers_needed": 5,
+      "print_hours_per_day": 81.71,
+      "pressure_kpa": 161.32,
+      "extrudable": false
+    },
+    {
+      "solids_fraction": 0.25,
+      "nozzle_mm": 1.2,
+      "feed_mm_s": 20.0,
+      "meal_volume_ml": 834.16,
+      "meal_print_min": 724.95,
+      "printers_needed": 11,
+      "print_hours_per_day": 217.49,
+      "pressure_kpa": 49.84,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.25,
+      "nozzle_mm": 1.2,
+      "feed_mm_s": 30.0,
+      "meal_volume_ml": 834.16,
+      "meal_print_min": 483.58,
+      "printers_needed": 8,
+      "print_hours_per_day": 145.07,
+      "pressure_kpa": 57.44,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.25,
+      "nozzle_mm": 1.2,
+      "feed_mm_s": 40.0,
+      "meal_volume_ml": 834.16,
+      "meal_print_min": 362.89,
+      "printers_needed": 6,
+      "print_hours_per_day": 108.87,
+      "pressure_kpa": 63.53,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.25,
+      "nozzle_mm": 1.2,
+      "feed_mm_s": 60.0,
+      "meal_volume_ml": 834.16,
+      "meal_print_min": 242.21,
+      "printers_needed": 4,
+      "print_hours_per_day": 72.66,
+      "pressure_kpa": 73.21,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.25,
+      "nozzle_mm": 1.2,
+      "feed_mm_s": 80.0,
+      "meal_volume_ml": 834.16,
+      "meal_print_min": 181.86,
+      "printers_needed": 3,
+      "print_hours_per_day": 54.56,
+      "pressure_kpa": 80.97,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.25,
+      "nozzle_mm": 1.6,
+      "feed_mm_s": 20.0,
+      "meal_volume_ml": 834.16,
+      "meal_print_min": 543.93,
+      "printers_needed": 9,
+      "print_hours_per_day": 163.18,
+      "pressure_kpa": 30.56,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.25,
+      "nozzle_mm": 1.6,
+      "feed_mm_s": 30.0,
+      "meal_volume_ml": 834.16,
+      "meal_print_min": 362.9,
+      "printers_needed": 6,
+      "print_hours_per_day": 108.87,
+      "pressure_kpa": 35.22,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.25,
+      "nozzle_mm": 1.6,
+      "feed_mm_s": 40.0,
+      "meal_volume_ml": 834.16,
+      "meal_print_min": 272.38,
+      "printers_needed": 5,
+      "print_hours_per_day": 81.72,
+      "pressure_kpa": 38.96,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.25,
+      "nozzle_mm": 1.6,
+      "feed_mm_s": 60.0,
+      "meal_volume_ml": 834.16,
+      "meal_print_min": 181.87,
+      "printers_needed": 3,
+      "print_hours_per_day": 54.56,
+      "pressure_kpa": 44.9,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.25,
+      "nozzle_mm": 1.6,
+      "feed_mm_s": 80.0,
+      "meal_volume_ml": 834.16,
+      "meal_print_min": 136.61,
+      "printers_needed": 3,
+      "print_hours_per_day": 40.98,
+      "pressure_kpa": 49.65,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.25,
+      "nozzle_mm": 2.0,
+      "feed_mm_s": 20.0,
+      "meal_volume_ml": 834.16,
+      "meal_print_min": 435.4,
+      "printers_needed": 7,
+      "print_hours_per_day": 130.62,
+      "pressure_kpa": 20.92,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.25,
+      "nozzle_mm": 2.0,
+      "feed_mm_s": 30.0,
+      "meal_volume_ml": 834.16,
+      "meal_print_min": 290.55,
+      "printers_needed": 5,
+      "print_hours_per_day": 87.16,
+      "pressure_kpa": 24.1,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.25,
+      "nozzle_mm": 2.0,
+      "feed_mm_s": 40.0,
+      "meal_volume_ml": 834.16,
+      "meal_print_min": 218.12,
+      "printers_needed": 4,
+      "print_hours_per_day": 65.44,
+      "pressure_kpa": 26.66,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.25,
+      "nozzle_mm": 2.0,
+      "feed_mm_s": 60.0,
+      "meal_volume_ml": 834.16,
+      "meal_print_min": 145.69,
+      "printers_needed": 3,
+      "print_hours_per_day": 43.71,
+      "pressure_kpa": 30.72,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.25,
+      "nozzle_mm": 2.0,
+      "feed_mm_s": 80.0,
+      "meal_volume_ml": 834.16,
+      "meal_print_min": 109.48,
+      "printers_needed": 2,
+      "print_hours_per_day": 32.84,
+      "pressure_kpa": 33.98,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.3,
+      "nozzle_mm": 0.8,
+      "feed_mm_s": 20.0,
+      "meal_volume_ml": 683.44,
+      "meal_print_min": 890.76,
+      "printers_needed": 14,
+      "print_hours_per_day": 267.23,
+      "pressure_kpa": 171.59,
+      "extrudable": false
+    },
+    {
+      "solids_fraction": 0.3,
+      "nozzle_mm": 0.8,
+      "feed_mm_s": 30.0,
+      "meal_volume_ml": 683.44,
+      "meal_print_min": 594.12,
+      "printers_needed": 9,
+      "print_hours_per_day": 178.24,
+      "pressure_kpa": 197.76,
+      "extrudable": false
+    },
+    {
+      "solids_fraction": 0.3,
+      "nozzle_mm": 0.8,
+      "feed_mm_s": 40.0,
+      "meal_volume_ml": 683.44,
+      "meal_print_min": 445.8,
+      "printers_needed": 7,
+      "print_hours_per_day": 133.74,
+      "pressure_kpa": 218.71,
+      "extrudable": false
+    },
+    {
+      "solids_fraction": 0.3,
+      "nozzle_mm": 0.8,
+      "feed_mm_s": 60.0,
+      "meal_volume_ml": 683.44,
+      "meal_print_min": 297.48,
+      "printers_needed": 5,
+      "print_hours_per_day": 89.24,
+      "pressure_kpa": 252.05,
+      "extrudable": false
+    },
+    {
+      "solids_fraction": 0.3,
+      "nozzle_mm": 0.8,
+      "feed_mm_s": 80.0,
+      "meal_volume_ml": 683.44,
+      "meal_print_min": 223.32,
+      "printers_needed": 4,
+      "print_hours_per_day": 66.99,
+      "pressure_kpa": 278.76,
+      "extrudable": false
+    },
+    {
+      "solids_fraction": 0.3,
+      "nozzle_mm": 1.2,
+      "feed_mm_s": 20.0,
+      "meal_volume_ml": 683.44,
+      "meal_print_min": 594.19,
+      "printers_needed": 9,
+      "print_hours_per_day": 178.26,
+      "pressure_kpa": 86.13,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.3,
+      "nozzle_mm": 1.2,
+      "feed_mm_s": 30.0,
+      "meal_volume_ml": 683.44,
+      "meal_print_min": 396.4,
+      "printers_needed": 6,
+      "print_hours_per_day": 118.92,
+      "pressure_kpa": 99.26,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.3,
+      "nozzle_mm": 1.2,
+      "feed_mm_s": 40.0,
+      "meal_volume_ml": 683.44,
+      "meal_print_min": 297.51,
+      "printers_needed": 5,
+      "print_hours_per_day": 89.25,
+      "pressure_kpa": 109.78,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.3,
+      "nozzle_mm": 1.2,
+      "feed_mm_s": 60.0,
+      "meal_volume_ml": 683.44,
+      "meal_print_min": 198.62,
+      "printers_needed": 3,
+      "print_hours_per_day": 59.59,
+      "pressure_kpa": 126.51,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.3,
+      "nozzle_mm": 1.2,
+      "feed_mm_s": 80.0,
+      "meal_volume_ml": 683.44,
+      "meal_print_min": 149.17,
+      "printers_needed": 3,
+      "print_hours_per_day": 44.75,
+      "pressure_kpa": 139.92,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.3,
+      "nozzle_mm": 1.6,
+      "feed_mm_s": 20.0,
+      "meal_volume_ml": 683.44,
+      "meal_print_min": 445.83,
+      "printers_needed": 7,
+      "print_hours_per_day": 133.75,
+      "pressure_kpa": 52.81,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.3,
+      "nozzle_mm": 1.6,
+      "feed_mm_s": 30.0,
+      "meal_volume_ml": 683.44,
+      "meal_print_min": 297.5,
+      "printers_needed": 5,
+      "print_hours_per_day": 89.25,
+      "pressure_kpa": 60.87,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.3,
+      "nozzle_mm": 1.6,
+      "feed_mm_s": 40.0,
+      "meal_volume_ml": 683.44,
+      "meal_print_min": 223.33,
+      "printers_needed": 4,
+      "print_hours_per_day": 67.0,
+      "pressure_kpa": 67.31,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.3,
+      "nozzle_mm": 1.6,
+      "feed_mm_s": 60.0,
+      "meal_volume_ml": 683.44,
+      "meal_print_min": 149.16,
+      "printers_needed": 3,
+      "print_hours_per_day": 44.75,
+      "pressure_kpa": 77.58,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.3,
+      "nozzle_mm": 1.6,
+      "feed_mm_s": 80.0,
+      "meal_volume_ml": 683.44,
+      "meal_print_min": 112.08,
+      "printers_needed": 2,
+      "print_hours_per_day": 33.62,
+      "pressure_kpa": 85.8,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.3,
+      "nozzle_mm": 2.0,
+      "feed_mm_s": 20.0,
+      "meal_volume_ml": 683.44,
+      "meal_print_min": 356.84,
+      "printers_needed": 6,
+      "print_hours_per_day": 107.05,
+      "pressure_kpa": 36.14,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.3,
+      "nozzle_mm": 2.0,
+      "feed_mm_s": 30.0,
+      "meal_volume_ml": 683.44,
+      "meal_print_min": 238.17,
+      "printers_needed": 4,
+      "print_hours_per_day": 71.45,
+      "pressure_kpa": 41.65,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.3,
+      "nozzle_mm": 2.0,
+      "feed_mm_s": 40.0,
+      "meal_volume_ml": 683.44,
+      "meal_print_min": 178.84,
+      "printers_needed": 3,
+      "print_hours_per_day": 53.65,
+      "pressure_kpa": 46.06,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.3,
+      "nozzle_mm": 2.0,
+      "feed_mm_s": 60.0,
+      "meal_volume_ml": 683.44,
+      "meal_print_min": 119.5,
+      "printers_needed": 2,
+      "print_hours_per_day": 35.85,
+      "pressure_kpa": 53.09,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.3,
+      "nozzle_mm": 2.0,
+      "feed_mm_s": 80.0,
+      "meal_volume_ml": 683.44,
+      "meal_print_min": 89.84,
+      "printers_needed": 2,
+      "print_hours_per_day": 26.95,
+      "pressure_kpa": 58.71,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.35,
+      "nozzle_mm": 0.8,
+      "feed_mm_s": 20.0,
+      "meal_volume_ml": 575.78,
+      "meal_print_min": 750.6,
+      "printers_needed": 12,
+      "print_hours_per_day": 225.18,
+      "pressure_kpa": 272.48,
+      "extrudable": false
+    },
+    {
+      "solids_fraction": 0.35,
+      "nozzle_mm": 0.8,
+      "feed_mm_s": 30.0,
+      "meal_volume_ml": 575.78,
+      "meal_print_min": 500.68,
+      "printers_needed": 8,
+      "print_hours_per_day": 150.2,
+      "pressure_kpa": 314.03,
+      "extrudable": false
+    },
+    {
+      "solids_fraction": 0.35,
+      "nozzle_mm": 0.8,
+      "feed_mm_s": 40.0,
+      "meal_volume_ml": 575.78,
+      "meal_print_min": 375.72,
+      "printers_needed": 6,
+      "print_hours_per_day": 112.71,
+      "pressure_kpa": 347.3,
+      "extrudable": false
+    },
+    {
+      "solids_fraction": 0.35,
+      "nozzle_mm": 0.8,
+      "feed_mm_s": 60.0,
+      "meal_volume_ml": 575.78,
+      "meal_print_min": 250.75,
+      "printers_needed": 4,
+      "print_hours_per_day": 75.23,
+      "pressure_kpa": 400.25,
+      "extrudable": false
+    },
+    {
+      "solids_fraction": 0.35,
+      "nozzle_mm": 0.8,
+      "feed_mm_s": 80.0,
+      "meal_volume_ml": 575.78,
+      "meal_print_min": 188.27,
+      "printers_needed": 3,
+      "print_hours_per_day": 56.48,
+      "pressure_kpa": 442.65,
+      "extrudable": false
+    },
+    {
+      "solids_fraction": 0.35,
+      "nozzle_mm": 1.2,
+      "feed_mm_s": 20.0,
+      "meal_volume_ml": 575.78,
+      "meal_print_min": 500.72,
+      "printers_needed": 8,
+      "print_hours_per_day": 150.22,
+      "pressure_kpa": 136.77,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.35,
+      "nozzle_mm": 1.2,
+      "feed_mm_s": 30.0,
+      "meal_volume_ml": 575.78,
+      "meal_print_min": 334.09,
+      "printers_needed": 6,
+      "print_hours_per_day": 100.23,
+      "pressure_kpa": 157.62,
+      "extrudable": false
+    },
+    {
+      "solids_fraction": 0.35,
+      "nozzle_mm": 1.2,
+      "feed_mm_s": 40.0,
+      "meal_volume_ml": 575.78,
+      "meal_print_min": 250.78,
+      "printers_needed": 4,
+      "print_hours_per_day": 75.23,
+      "pressure_kpa": 174.32,
+      "extrudable": false
+    },
+    {
+      "solids_fraction": 0.35,
+      "nozzle_mm": 1.2,
+      "feed_mm_s": 60.0,
+      "meal_volume_ml": 575.78,
+      "meal_print_min": 167.46,
+      "printers_needed": 3,
+      "print_hours_per_day": 50.24,
+      "pressure_kpa": 200.9,
+      "extrudable": false
+    },
+    {
+      "solids_fraction": 0.35,
+      "nozzle_mm": 1.2,
+      "feed_mm_s": 80.0,
+      "meal_volume_ml": 575.78,
+      "meal_print_min": 125.81,
+      "printers_needed": 2,
+      "print_hours_per_day": 37.74,
+      "pressure_kpa": 222.18,
+      "extrudable": false
+    },
+    {
+      "solids_fraction": 0.35,
+      "nozzle_mm": 1.6,
+      "feed_mm_s": 20.0,
+      "meal_volume_ml": 575.78,
+      "meal_print_min": 375.8,
+      "printers_needed": 6,
+      "print_hours_per_day": 112.74,
+      "pressure_kpa": 83.87,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.35,
+      "nozzle_mm": 1.6,
+      "feed_mm_s": 30.0,
+      "meal_volume_ml": 575.78,
+      "meal_print_min": 250.81,
+      "printers_needed": 4,
+      "print_hours_per_day": 75.24,
+      "pressure_kpa": 96.65,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.35,
+      "nozzle_mm": 1.6,
+      "feed_mm_s": 40.0,
+      "meal_volume_ml": 575.78,
+      "meal_print_min": 188.32,
+      "printers_needed": 3,
+      "print_hours_per_day": 56.5,
+      "pressure_kpa": 106.89,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.35,
+      "nozzle_mm": 1.6,
+      "feed_mm_s": 60.0,
+      "meal_volume_ml": 575.78,
+      "meal_print_min": 125.82,
+      "printers_needed": 2,
+      "print_hours_per_day": 37.75,
+      "pressure_kpa": 123.19,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.35,
+      "nozzle_mm": 1.6,
+      "feed_mm_s": 80.0,
+      "meal_volume_ml": 575.78,
+      "meal_print_min": 94.58,
+      "printers_needed": 2,
+      "print_hours_per_day": 28.37,
+      "pressure_kpa": 136.24,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.35,
+      "nozzle_mm": 2.0,
+      "feed_mm_s": 20.0,
+      "meal_volume_ml": 575.78,
+      "meal_print_min": 300.87,
+      "printers_needed": 5,
+      "print_hours_per_day": 90.26,
+      "pressure_kpa": 57.39,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.35,
+      "nozzle_mm": 2.0,
+      "feed_mm_s": 30.0,
+      "meal_volume_ml": 575.78,
+      "meal_print_min": 200.85,
+      "printers_needed": 4,
+      "print_hours_per_day": 60.26,
+      "pressure_kpa": 66.14,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.35,
+      "nozzle_mm": 2.0,
+      "feed_mm_s": 40.0,
+      "meal_volume_ml": 575.78,
+      "meal_print_min": 150.85,
+      "printers_needed": 3,
+      "print_hours_per_day": 45.25,
+      "pressure_kpa": 73.15,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.35,
+      "nozzle_mm": 2.0,
+      "feed_mm_s": 60.0,
+      "meal_volume_ml": 575.78,
+      "meal_print_min": 100.84,
+      "printers_needed": 2,
+      "print_hours_per_day": 30.25,
+      "pressure_kpa": 84.3,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.35,
+      "nozzle_mm": 2.0,
+      "feed_mm_s": 80.0,
+      "meal_volume_ml": 575.78,
+      "meal_print_min": 75.84,
+      "printers_needed": 2,
+      "print_hours_per_day": 22.75,
+      "pressure_kpa": 93.23,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.4,
+      "nozzle_mm": 0.8,
+      "feed_mm_s": 20.0,
+      "meal_volume_ml": 495.04,
+      "meal_print_min": 645.48,
+      "printers_needed": 10,
+      "print_hours_per_day": 193.64,
+      "pressure_kpa": 406.74,
+      "extrudable": false
+    },
+    {
+      "solids_fraction": 0.4,
+      "nozzle_mm": 0.8,
+      "feed_mm_s": 30.0,
+      "meal_volume_ml": 495.04,
+      "meal_print_min": 430.6,
+      "printers_needed": 7,
+      "print_hours_per_day": 129.18,
+      "pressure_kpa": 468.76,
+      "extrudable": false
+    },
+    {
+      "solids_fraction": 0.4,
+      "nozzle_mm": 0.8,
+      "feed_mm_s": 40.0,
+      "meal_volume_ml": 495.04,
+      "meal_print_min": 323.16,
+      "printers_needed": 5,
+      "print_hours_per_day": 96.95,
+      "pressure_kpa": 518.42,
+      "extrudable": false
+    },
+    {
+      "solids_fraction": 0.4,
+      "nozzle_mm": 0.8,
+      "feed_mm_s": 60.0,
+      "meal_volume_ml": 495.04,
+      "meal_print_min": 215.71,
+      "printers_needed": 4,
+      "print_hours_per_day": 64.71,
+      "pressure_kpa": 597.46,
+      "extrudable": false
+    },
+    {
+      "solids_fraction": 0.4,
+      "nozzle_mm": 0.8,
+      "feed_mm_s": 80.0,
+      "meal_volume_ml": 495.04,
+      "meal_print_min": 161.99,
+      "printers_needed": 3,
+      "print_hours_per_day": 48.6,
+      "pressure_kpa": 660.75,
+      "extrudable": false
+    },
+    {
+      "solids_fraction": 0.4,
+      "nozzle_mm": 1.2,
+      "feed_mm_s": 20.0,
+      "meal_volume_ml": 495.04,
+      "meal_print_min": 430.65,
+      "printers_needed": 7,
+      "print_hours_per_day": 129.2,
+      "pressure_kpa": 204.16,
+      "extrudable": false
+    },
+    {
+      "solids_fraction": 0.4,
+      "nozzle_mm": 1.2,
+      "feed_mm_s": 30.0,
+      "meal_volume_ml": 495.04,
+      "meal_print_min": 287.38,
+      "printers_needed": 5,
+      "print_hours_per_day": 86.21,
+      "pressure_kpa": 235.29,
+      "extrudable": false
+    },
+    {
+      "solids_fraction": 0.4,
+      "nozzle_mm": 1.2,
+      "feed_mm_s": 40.0,
+      "meal_volume_ml": 495.04,
+      "meal_print_min": 215.74,
+      "printers_needed": 4,
+      "print_hours_per_day": 64.72,
+      "pressure_kpa": 260.21,
+      "extrudable": false
+    },
+    {
+      "solids_fraction": 0.4,
+      "nozzle_mm": 1.2,
+      "feed_mm_s": 60.0,
+      "meal_volume_ml": 495.04,
+      "meal_print_min": 144.11,
+      "printers_needed": 3,
+      "print_hours_per_day": 43.23,
+      "pressure_kpa": 299.89,
+      "extrudable": false
+    },
+    {
+      "solids_fraction": 0.4,
+      "nozzle_mm": 1.2,
+      "feed_mm_s": 80.0,
+      "meal_volume_ml": 495.04,
+      "meal_print_min": 108.29,
+      "printers_needed": 2,
+      "print_hours_per_day": 32.49,
+      "pressure_kpa": 331.65,
+      "extrudable": false
+    },
+    {
+      "solids_fraction": 0.4,
+      "nozzle_mm": 1.6,
+      "feed_mm_s": 20.0,
+      "meal_volume_ml": 495.04,
+      "meal_print_min": 323.2,
+      "printers_needed": 5,
+      "print_hours_per_day": 96.96,
+      "pressure_kpa": 125.19,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.4,
+      "nozzle_mm": 1.6,
+      "feed_mm_s": 30.0,
+      "meal_volume_ml": 495.04,
+      "meal_print_min": 215.74,
+      "printers_needed": 4,
+      "print_hours_per_day": 64.72,
+      "pressure_kpa": 144.28,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.4,
+      "nozzle_mm": 1.6,
+      "feed_mm_s": 40.0,
+      "meal_volume_ml": 495.04,
+      "meal_print_min": 162.02,
+      "printers_needed": 3,
+      "print_hours_per_day": 48.61,
+      "pressure_kpa": 159.56,
+      "extrudable": false
+    },
+    {
+      "solids_fraction": 0.4,
+      "nozzle_mm": 1.6,
+      "feed_mm_s": 60.0,
+      "meal_volume_ml": 495.04,
+      "meal_print_min": 108.29,
+      "printers_needed": 2,
+      "print_hours_per_day": 32.49,
+      "pressure_kpa": 183.89,
+      "extrudable": false
+    },
+    {
+      "solids_fraction": 0.4,
+      "nozzle_mm": 1.6,
+      "feed_mm_s": 80.0,
+      "meal_volume_ml": 495.04,
+      "meal_print_min": 81.43,
+      "printers_needed": 2,
+      "print_hours_per_day": 24.43,
+      "pressure_kpa": 203.37,
+      "extrudable": false
+    },
+    {
+      "solids_fraction": 0.4,
+      "nozzle_mm": 2.0,
+      "feed_mm_s": 20.0,
+      "meal_volume_ml": 495.04,
+      "meal_print_min": 258.75,
+      "printers_needed": 4,
+      "print_hours_per_day": 77.62,
+      "pressure_kpa": 85.67,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.4,
+      "nozzle_mm": 2.0,
+      "feed_mm_s": 30.0,
+      "meal_volume_ml": 495.04,
+      "meal_print_min": 172.78,
+      "printers_needed": 3,
+      "print_hours_per_day": 51.83,
+      "pressure_kpa": 98.73,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.4,
+      "nozzle_mm": 2.0,
+      "feed_mm_s": 40.0,
+      "meal_volume_ml": 495.04,
+      "meal_print_min": 129.79,
+      "printers_needed": 2,
+      "print_hours_per_day": 38.94,
+      "pressure_kpa": 109.19,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.4,
+      "nozzle_mm": 2.0,
+      "feed_mm_s": 60.0,
+      "meal_volume_ml": 495.04,
+      "meal_print_min": 86.81,
+      "printers_needed": 2,
+      "print_hours_per_day": 26.04,
+      "pressure_kpa": 125.84,
+      "extrudable": true
+    },
+    {
+      "solids_fraction": 0.4,
+      "nozzle_mm": 2.0,
+      "feed_mm_s": 80.0,
+      "meal_volume_ml": 495.04,
+      "meal_print_min": 65.31,
+      "printers_needed": 1,
+      "print_hours_per_day": 19.59,
+      "pressure_kpa": 139.17,
+      "extrudable": true
+    }
+  ],
+  "checks": {
+    "path_vs_staircase_pct": 0.063,
+    "mass_balance_error_g": 0.0,
+    "macro_kcal_error_pct": 3.3,
+    "sweep_rows": 80,
+    "sweep_extrudable_rows": 52
+  }
+}

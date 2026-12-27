@@ -1,68 +1,157 @@
 # Power of 3D
 
-An application to the Global Sustainability Space Challenge proposing 3D-printed food for astronauts: meals printed from rehydrated fruit and vegetable powder, nutritionally and structurally personalised for each crew member. The repository holds the application and the geometric estimate of what one printed meal would cost to make.
+A design and simulation tool for 3D-printed food on long missions, built on the
+Global Sustainability Space Challenge application in `Power of 3D.pdf`: meals
+printed from rehydrated fruit and vegetable powder, personalised for each crew
+member.
 
-## What the estimate says
+The application argued the idea. This repository measures it. It slices meal
+shapes, walks the path a nozzle would follow, works out what pressure the paste
+needs, what the portion delivers nutritionally, and what a crew's day costs in
+printer time, powder and launch mass.
 
-`python -m printer.cli` slices three meal shapes, walks the path a 1.2 mm nozzle would follow, and multiplies by the bead it lays down:
+**Nothing here was printed.** Every number is a prediction from the models and
+assumptions in [`docs/model.md`](docs/model.md), and the README says which is
+which.
 
-| Shape | Layers | Path | Paste | Powder at 25% solids | Water | Print time |
-| --- | --- | --- | --- | --- | --- | --- |
-| Flat portion, 100 mm across, 20 mm high | 25 | 163.4 m | 157 mL | 41 g | 124 g | 92 min |
-| Dome, 100 mm across, 40 mm high | 50 | 214.3 m | 206 mL | 54 g | 162 g | 121 min |
-| Two tier, 100 mm base, 20 mm high | 25 | 133.0 m | 128 mL | 34 g | 101 g | 75 min |
+## Table of Contents
 
-Two things follow from those numbers, and both are uncomfortable for the proposal:
+- [Overview](#overview)
+- [Key Features](#key-features)
+- [Results](#results)
+- [Setup](#setup)
+- [Project Structure](#project-structure)
+- [Contributing](#contributing)
+- [Author](#author)
 
-- **One nozzle is slow.** A single portion of the simplest shape takes about an hour and a half. One printer feeding six crew would need **9.2 hours of printing a day**, before anyone has eaten.
-- **The paste is mostly water.** At 25% dry solids a flat portion carries 41 g of powder and 124 g of water. The storage saving the application argues for lives in the powder, so the number that matters for launch mass is the 41 g, not the 157 mL.
+## Overview
 
-The path model checks itself against each shape's own volume: the paste it computes is within 0.12% of the volume of the shape being sliced, on all three.
+Printing a meal is a throughput problem disguised as a food problem. A portion
+that fits on a plate carries a fraction of the energy a crew member needs, so the
+portion has to grow, and the printer has to lay down far more paste than it looks
+like on paper.
 
-## The figure
+The tool answers four questions in one run:
 
-![One layer's path, the dome in layers, and what each shape costs](docs/figures/estimate.png)
+1. **Geometry.** How much paste does a shape need, and how long does one nozzle
+   take to lay it down? Four shapes, two infill patterns, and the path is checked
+   against the volume of the solid it fills.
+2. **Rheology.** What pressure does that paste need at the nozzle to flow at the
+   chosen feed rate, and does it fit inside what the extruder can push?
+3. **Nutrition.** What does a portion deliver, and how big does a portion have to
+   be to be a meal?
+4. **Logistics.** For a crew, how many printers, how many kilos of powder, and how
+   much mass the powder saves against shipping the same meal wet.
 
-Left: the spiral one layer's nozzle path would follow, 6.54 m of travel at 10.4 mm up. Middle: the dome as the slicer sees it, 50 layers of 0.8 mm. Right: print time, paste and powder per portion. Drawn by `scripts/make_figure.py` from `data/estimate.json`.
+## Key Features
 
-## What is in the repository
+- **Slicing and toolpath from the geometry up.** Concentric and raster infill,
+  layer by layer, with the paste volume compared against the shape's own volume on
+  every run.
+- **A paste model with a real limit.** Power-law flow through a round nozzle gives
+  the pressure at the nozzle; consistency rises with the cube of the solids ratio,
+  so a thicker paste is cheaper to print and harder to push.
+- **Nutrition from the powder, not from the plate.** A seven-ingredient dry mix,
+  macros per portion, and the portion size a meal target actually needs.
+- **A crew plan.** Printer hours a day, printers needed at a stated duty cycle,
+  powder and water a day, and launch mass against wet paste.
+- **An 80-setting design sweep** over solids fraction, nozzle diameter and feed
+  rate, with the settings the extruder cannot push marked as such.
+- **Self-checks in the report and in the tests**, so a change to the model that
+  breaks the geometry shows up immediately.
+- **Standard library only** for the model; `matplotlib` only draws the figures.
 
-| Path | What it is |
+## Results
+
+At the baseline (1.2 mm bead, 0.8 mm layers, 30 mm/s, 25% dry solids, six crew):
+
+| Measure | Result |
 | --- | --- |
-| `Power of 3D.pdf` | The 3-page application: proposed idea, role of space, feasibility, sustainability, motivations and references |
-| `printer/shapes.py` | The three meal shapes, as a radius against height |
-| `printer/slicer.py` | Layer slicing, the spiral path, and the paste, powder, water and time estimate, with every assumption named |
-| `printer/cli.py` | Prints the estimate and writes `data/estimate.json` |
-| `scripts/make_figure.py` | Draws the figure from that JSON |
-| `data/estimate.json` | The numbers above, with the assumptions they came from |
+| Path against solid, worst of 8 shape and infill combinations | **0.063%** |
+| Flat portion: paste, path, time | 157.2 mL, 163.7 m, 92 min |
+| Pressure at the nozzle, 1.2 mm at 30 mm/s | 57 kPa, 2.6x inside the 150 kPa ceiling |
+| Dry mix | 369 kcal, 22 g protein, 10.4 g fibre per 100 g |
+| One portion as drawn | 42.6 g powder, 157 kcal, **6% of a crew day** |
+| A meal that hits 833 kcal | 226 g powder, 834 mL paste, 230 mm plate, **484 min** |
+| Six crew, three meals a day | 145 printer hours a day, **8 printers at 91% duty** |
+| Powder a day, and launch mass against wet paste | 4.07 kg, 4.92 kg instead of 16.28 kg, **70% less** |
+| Best setting under the pressure ceiling | 40% solids, 2.0 mm nozzle, 80 mm/s: **65 min a meal, one printer**, 7.4x faster |
 
-## Running it
+Three things follow, and two of them are uncomfortable for the proposal:
+
+- **The toolpath is sound.** Eight shape and infill combinations fill their solid
+  to within 0.07%, so the paste and time numbers rest on geometry that checks out.
+- **One portion is not a meal.** The plate-sized portion carries 157 kcal, a sixth
+  of what one crew member needs in a day. Reaching a meal means an 834 mL portion
+  and eight hours of printing at the baseline.
+- **The binding constraint is throughput, not the recipe.** Thicker paste, a wider
+  nozzle and a faster feed cut the meal to 65 minutes, but the pressure needed
+  rises fourfold for the thicker paste, and half the design space sits over the
+  extruder's ceiling.
+
+![One layer's path and the dome as layers, next to the sliced section](docs/images/toolpath.png)
+
+![Print time against feed rate, and the pressure each nozzle needs](docs/images/design-space.png)
+
+![Printers needed for a crew, and what a day of printed food weighs](docs/images/crew.png)
+
+![The dry mix by mass, and what one portion delivers against a meal](docs/images/nutrition.png)
+
+The full tables are in [`docs/results.md`](docs/results.md); the models and their
+assumptions are in [`docs/model.md`](docs/model.md).
+
+## Setup
+
+Python 3.9 or newer. The model uses the standard library only.
 
 ```bash
-python -m printer.cli                 # the table, written to data/estimate.json
-python scripts/make_figure.py         # docs/figures/estimate.png
-python -m printer.cli --nozzle 1.6 --feed 60   # the same meal with a wider, faster nozzle
+git clone https://github.com/elsayedelmandoh/space-food-3d-printing.git
+cd space-food-3d-printing
+
+python -m spacefood.cli                 # measure the meal, write data/report.json
+python -m spacefood.cli --crew 4 --solids 0.35 --nozzle 1.6 --feed 60
 ```
 
-Standard library only for the estimate; `matplotlib` for the figure.
+Running the CLI from a clone needs `src/` on the path:
 
-## What the application argues
+```bash
+PYTHONPATH=src python -m spacefood.cli
+```
 
-- A personalised printed meal keeps a crew fed properly and gives them a creative input in their food, which the application ties to mental wellbeing on long missions.
-- Freeze-dried fruit and vegetable powder, rehydrated into a paste and printed, would cut both storage space and spoilage; a personalised menu would reduce food waste and launch mass.
-- Feasibility rests on edible-material extrusion, already sold in machines such as the Foodini, with several nozzles so different materials print into one dish; the target is a printer the size of a microwave oven.
-- The same texture-controlled food has uses on Earth, for older people and for people with dysphagia.
-- Each team member adds a line on what they want from the challenge; Elsayed's is using machine learning to improve projects and working with other nationalities.
+Figures and tests:
 
-The application is a six-person submission. The estimate in this repository is Elsayed's own addition to it.
+```bash
+uv run --with matplotlib python scripts/make_figures.py   # docs/images/*.png
+uv run --with pytest pytest                               # 54 tests
+```
 
-## Known limits
+## Project Structure
 
-- **Nothing was printed.** The estimate is geometry and arithmetic from the assumptions in `printer/slicer.py`: bead width, layer height, travel speed, layer-change time, paste density and dry-solids fraction. Change those and the numbers move with them; `--nozzle` and `--feed` are there to try it.
-- The shapes are simple solids, not a nutrition plan. The powder and water figures say nothing about whether the result is a balanced meal, which is the application's central claim and is not tested here.
-- Print time ignores acceleration, retraction and the pauses a real paste printer needs, so it is a floor, not a schedule.
-- Page 1 of the application still carries the template's placeholder line, "Here we can paste research".
-- No demo video: the estimate is a calculation, and a recording of it would show a table of numbers rather than a machine doing anything.
+```
+src/spacefood/
+  geometry.py     meal shapes as radius profiles, and their volumes
+  toolpath.py     slicing, concentric and raster infill, print time
+  material.py     powder and water, paste density, nozzle pressure
+  nutrition.py    ingredient table, recipe, portion and meal targets
+  schedule.py     printer time and printers for a crew, design sweep
+  report.py       every measurement in one JSON report, with checks
+  cli.py          the command line
+scripts/
+  make_figures.py draws docs/images from the report
+tests/            54 tests over the model
+docs/
+  model.md        the five models and every assumption they rest on
+  results.md      the measured tables
+  images/         figures, drawn from data/report.json
+data/report.json  the report the figures and tables come from
+Power of 3D.pdf   the original challenge application
+```
+
+## Contributing
+
+Issues and pull requests are welcome. If you change a model, run the tests and
+`python -m spacefood.cli` before opening a PR: the report's self-checks and the
+test suite are there to catch a change that quietly breaks the geometry.
 
 ## Author
 
